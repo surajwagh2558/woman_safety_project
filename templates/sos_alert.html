@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Alert</title>
+</head>
+<body>
+    <h2>Send SOS Alert</h2>
+    <button onclick="sendSOS()">Send Emergency Alert</button>
+
+    <script>
+        function sendSOS() {
+    if (!navigator.geolocation) {
+        alert("Geolocation not supported");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(function(position) {
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+
+        fetch("/sos_alert", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                latitude: latitude,
+                longitude: longitude
+            })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Network response was not OK");
+            }
+            return response.json();
+        })
+        .then(data => {
+            alert(data.message);
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            alert("Failed to send SOS.");
+        });
+
+    }, function(error) {
+        alert("Failed to get location.");
+    });
+}
+        
+    </script>
+</body>
+</html>

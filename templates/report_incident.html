@@ -1,0 +1,22 @@
+<h2>Report Incident</h2>
+
+<form action="/report_incident" method="POST" enctype="multipart/form-data" >
+    <label>Category:</label><br>
+    <select name="category" required>
+        <option value="Harassment">Harassment</option>
+        <option value="Stalking">Stalking</option>
+        <option value="Violence">Violence</option>
+        <option value="Other">Other</option>
+    </select><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description" required></textarea><br><br>
+
+    <label>Upload Image/Video (optional):</label><br>
+    <input type="file" name="media"><br><br>
+
+    <label>Location:</label><br>
+    <input type="text" name="location" placeholder="Enter location or use GPS"><br><br>
+
+    <button type="submit">Submit Report</button>
+</form>
